@@ -54,6 +54,8 @@ app.get('/contact', (req, res) => {
     res.render('contact', { success: false, error: null });
 });
 
+app.use(express.json()); 
+
 
 app.post('/inquire', async (req, res) => {
     const { full_name, event_date, message } = req.body;
@@ -67,6 +69,18 @@ app.post('/inquire', async (req, res) => {
     } catch (err) {
         console.error(err);
         res.render('contact', { success: false, error: 'Something went wrong. Please try again.' });
+    }
+});
+
+app.post('/contact', async (req, res) => {
+    const { name, email, message } = req.body;
+    if (!name || !email || !message) {
+        return res.status(400).json({ error: 'Missing fields' });
+    }
+    try {
+        res.status(200).json({ success: true });
+    } catch (err) {
+        res.status(500).json({ error: 'Server error' });
     }
 });
 
