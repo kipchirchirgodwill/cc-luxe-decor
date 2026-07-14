@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - CC Luxe Décor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('partials/navbar') %>
+
+    <section class="contact">
+        <h2>Let's Plan Your Surprise</h2>
+        
+        <% if (success) { %>
+            <p class="success">Thank you! Your inquiry has been received. We'll contact you soon.</p>
+        <% } %>
+        
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <form action="/inquire" method="POST">
+            <label>Full Name</label>
+            <input type="text" name="full_name" placeholder="Your Name" required>
+
+            <label>Event Date</label>
+            <input type="date" name="event_date">
+
+            <label>Message</label>
+            <textarea name="message" rows="6" placeholder="Tell us about your dream setup..." required></textarea>
+
+            <button type="submit" class="btn">Send Inquiry</button>
+        </form>
+    </section>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

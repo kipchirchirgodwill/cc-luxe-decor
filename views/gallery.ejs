@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gallery - CC Luxe Décor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('partials/navbar') %>
+
+    <section class="gallery-page">
+        <h2>Our Gallery</h2>
+        <div class="gallery-grid">
+            <% galleryImages.forEach(image => { %>
+                <div class="gallery-item">
+                    <img src="<%= image.image_url %>" alt="<%= image.caption || 'CC Luxe Décor' %>">
+                    <% if (image.caption) { %>
+                        <p class="caption"><%= image.caption %></p>
+                    <% } %>
+                </div>
+            <% }); %>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

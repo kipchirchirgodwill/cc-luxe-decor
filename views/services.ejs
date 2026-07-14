@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - CC Luxe Décor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <%- include('partials/navbar') %>
+
+    <section class="services-page">
+        <div class="page-header">
+            <h2>Our Specialties</h2>
+            <p>Handcrafted luxury experiences for your most intimate moments</p>
+        </div>
+
+        <div class="service-grid">
+            <% services.forEach(service => { %>
+                <div class="service-card">
+                    <h3><%= service.name %></h3>
+                    <p><%= service.short_description %></p>
+                    
+                    <% if (service.starting_price) { %>
+                        <p class="price">Starting from <strong>KES <%= parseFloat(service.starting_price).toLocaleString() %></strong></p>
+                    <% } else { %>
+                        <p class="price"><strong>Custom Quote</strong></p>
+                    <% } %>
+                    
+                    <a href="/contact" class="btn-small">Inquire About This Service</a>
+                </div>
+            <% }); %>
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>
